@@ -793,6 +793,548 @@ namespace DevPath.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DevPath.Api.Models.TecnologiaArea", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AreaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NivelId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TecnologiaId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NivelId");
+
+                    b.HasIndex("TecnologiaId");
+
+                    b.HasIndex("AreaId", "TecnologiaId")
+                        .IsUnique();
+
+                    b.ToTable("tecnologia_area", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AreaId = 1,
+                            NivelId = 1,
+                            TecnologiaId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AreaId = 1,
+                            NivelId = 1,
+                            TecnologiaId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AreaId = 1,
+                            NivelId = 2,
+                            TecnologiaId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AreaId = 1,
+                            NivelId = 2,
+                            TecnologiaId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AreaId = 1,
+                            NivelId = 3,
+                            TecnologiaId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AreaId = 1,
+                            NivelId = 3,
+                            TecnologiaId = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AreaId = 1,
+                            NivelId = 4,
+                            TecnologiaId = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AreaId = 1,
+                            NivelId = 4,
+                            TecnologiaId = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AreaId = 1,
+                            NivelId = 4,
+                            TecnologiaId = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AreaId = 2,
+                            NivelId = 5,
+                            TecnologiaId = 10
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AreaId = 2,
+                            NivelId = 5,
+                            TecnologiaId = 11
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AreaId = 2,
+                            NivelId = 5,
+                            TecnologiaId = 12
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AreaId = 2,
+                            NivelId = 5,
+                            TecnologiaId = 13
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AreaId = 2,
+                            NivelId = 6,
+                            TecnologiaId = 14
+                        },
+                        new
+                        {
+                            Id = 15,
+                            AreaId = 2,
+                            NivelId = 6,
+                            TecnologiaId = 15
+                        },
+                        new
+                        {
+                            Id = 16,
+                            AreaId = 2,
+                            NivelId = 6,
+                            TecnologiaId = 16
+                        },
+                        new
+                        {
+                            Id = 17,
+                            AreaId = 2,
+                            NivelId = 7,
+                            TecnologiaId = 17
+                        },
+                        new
+                        {
+                            Id = 18,
+                            AreaId = 2,
+                            NivelId = 7,
+                            TecnologiaId = 18
+                        },
+                        new
+                        {
+                            Id = 19,
+                            AreaId = 2,
+                            NivelId = 7,
+                            TecnologiaId = 19
+                        },
+                        new
+                        {
+                            Id = 20,
+                            AreaId = 2,
+                            NivelId = 8,
+                            TecnologiaId = 20
+                        },
+                        new
+                        {
+                            Id = 21,
+                            AreaId = 3,
+                            NivelId = 9,
+                            TecnologiaId = 3
+                        },
+                        new
+                        {
+                            Id = 22,
+                            AreaId = 3,
+                            NivelId = 9,
+                            TecnologiaId = 4
+                        },
+                        new
+                        {
+                            Id = 23,
+                            AreaId = 3,
+                            NivelId = 9,
+                            TecnologiaId = 5
+                        },
+                        new
+                        {
+                            Id = 24,
+                            AreaId = 3,
+                            NivelId = 9,
+                            TecnologiaId = 6
+                        },
+                        new
+                        {
+                            Id = 25,
+                            AreaId = 3,
+                            NivelId = 10,
+                            TecnologiaId = 10
+                        },
+                        new
+                        {
+                            Id = 26,
+                            AreaId = 3,
+                            NivelId = 10,
+                            TecnologiaId = 12
+                        },
+                        new
+                        {
+                            Id = 27,
+                            AreaId = 3,
+                            NivelId = 10,
+                            TecnologiaId = 14
+                        },
+                        new
+                        {
+                            Id = 28,
+                            AreaId = 3,
+                            NivelId = 11,
+                            TecnologiaId = 7
+                        },
+                        new
+                        {
+                            Id = 29,
+                            AreaId = 3,
+                            NivelId = 11,
+                            TecnologiaId = 20
+                        },
+                        new
+                        {
+                            Id = 30,
+                            AreaId = 4,
+                            NivelId = 12,
+                            TecnologiaId = 1
+                        },
+                        new
+                        {
+                            Id = 31,
+                            AreaId = 4,
+                            NivelId = 12,
+                            TecnologiaId = 2
+                        },
+                        new
+                        {
+                            Id = 32,
+                            AreaId = 4,
+                            NivelId = 13,
+                            TecnologiaId = 22
+                        },
+                        new
+                        {
+                            Id = 33,
+                            AreaId = 4,
+                            NivelId = 13,
+                            TecnologiaId = 23
+                        },
+                        new
+                        {
+                            Id = 34,
+                            AreaId = 4,
+                            NivelId = 13,
+                            TecnologiaId = 24
+                        },
+                        new
+                        {
+                            Id = 35,
+                            AreaId = 4,
+                            NivelId = 13,
+                            TecnologiaId = 25
+                        },
+                        new
+                        {
+                            Id = 36,
+                            AreaId = 4,
+                            NivelId = 14,
+                            TecnologiaId = 14
+                        },
+                        new
+                        {
+                            Id = 37,
+                            AreaId = 5,
+                            NivelId = 15,
+                            TecnologiaId = 1
+                        },
+                        new
+                        {
+                            Id = 38,
+                            AreaId = 5,
+                            NivelId = 15,
+                            TecnologiaId = 10
+                        },
+                        new
+                        {
+                            Id = 39,
+                            AreaId = 5,
+                            NivelId = 15,
+                            TecnologiaId = 11
+                        },
+                        new
+                        {
+                            Id = 40,
+                            AreaId = 5,
+                            NivelId = 15,
+                            TecnologiaId = 13
+                        },
+                        new
+                        {
+                            Id = 41,
+                            AreaId = 5,
+                            NivelId = 16,
+                            TecnologiaId = 45
+                        },
+                        new
+                        {
+                            Id = 42,
+                            AreaId = 5,
+                            NivelId = 16,
+                            TecnologiaId = 46
+                        },
+                        new
+                        {
+                            Id = 43,
+                            AreaId = 5,
+                            NivelId = 17,
+                            TecnologiaId = 2
+                        },
+                        new
+                        {
+                            Id = 44,
+                            AreaId = 5,
+                            NivelId = 17,
+                            TecnologiaId = 20
+                        },
+                        new
+                        {
+                            Id = 45,
+                            AreaId = 6,
+                            NivelId = 18,
+                            TecnologiaId = 13
+                        },
+                        new
+                        {
+                            Id = 46,
+                            AreaId = 6,
+                            NivelId = 18,
+                            TecnologiaId = 26
+                        },
+                        new
+                        {
+                            Id = 47,
+                            AreaId = 6,
+                            NivelId = 19,
+                            TecnologiaId = 27
+                        },
+                        new
+                        {
+                            Id = 48,
+                            AreaId = 6,
+                            NivelId = 20,
+                            TecnologiaId = 28
+                        },
+                        new
+                        {
+                            Id = 49,
+                            AreaId = 6,
+                            NivelId = 20,
+                            TecnologiaId = 29
+                        },
+                        new
+                        {
+                            Id = 50,
+                            AreaId = 7,
+                            NivelId = 21,
+                            TecnologiaId = 30
+                        },
+                        new
+                        {
+                            Id = 51,
+                            AreaId = 7,
+                            NivelId = 22,
+                            TecnologiaId = 20
+                        },
+                        new
+                        {
+                            Id = 52,
+                            AreaId = 7,
+                            NivelId = 22,
+                            TecnologiaId = 21
+                        },
+                        new
+                        {
+                            Id = 53,
+                            AreaId = 7,
+                            NivelId = 23,
+                            TecnologiaId = 31
+                        },
+                        new
+                        {
+                            Id = 54,
+                            AreaId = 7,
+                            NivelId = 23,
+                            TecnologiaId = 32
+                        },
+                        new
+                        {
+                            Id = 55,
+                            AreaId = 8,
+                            NivelId = 24,
+                            TecnologiaId = 33
+                        },
+                        new
+                        {
+                            Id = 56,
+                            AreaId = 8,
+                            NivelId = 24,
+                            TecnologiaId = 14
+                        },
+                        new
+                        {
+                            Id = 57,
+                            AreaId = 8,
+                            NivelId = 25,
+                            TecnologiaId = 34
+                        },
+                        new
+                        {
+                            Id = 58,
+                            AreaId = 8,
+                            NivelId = 25,
+                            TecnologiaId = 35
+                        },
+                        new
+                        {
+                            Id = 59,
+                            AreaId = 8,
+                            NivelId = 26,
+                            TecnologiaId = 31
+                        },
+                        new
+                        {
+                            Id = 60,
+                            AreaId = 9,
+                            NivelId = 27,
+                            TecnologiaId = 36
+                        },
+                        new
+                        {
+                            Id = 61,
+                            AreaId = 9,
+                            NivelId = 28,
+                            TecnologiaId = 37
+                        },
+                        new
+                        {
+                            Id = 62,
+                            AreaId = 9,
+                            NivelId = 29,
+                            TecnologiaId = 38
+                        },
+                        new
+                        {
+                            Id = 63,
+                            AreaId = 10,
+                            NivelId = 30,
+                            TecnologiaId = 10
+                        },
+                        new
+                        {
+                            Id = 64,
+                            AreaId = 10,
+                            NivelId = 30,
+                            TecnologiaId = 36
+                        },
+                        new
+                        {
+                            Id = 65,
+                            AreaId = 10,
+                            NivelId = 31,
+                            TecnologiaId = 39
+                        },
+                        new
+                        {
+                            Id = 66,
+                            AreaId = 10,
+                            NivelId = 31,
+                            TecnologiaId = 40
+                        },
+                        new
+                        {
+                            Id = 67,
+                            AreaId = 10,
+                            NivelId = 31,
+                            TecnologiaId = 41
+                        },
+                        new
+                        {
+                            Id = 68,
+                            AreaId = 10,
+                            NivelId = 32,
+                            TecnologiaId = 2
+                        },
+                        new
+                        {
+                            Id = 69,
+                            AreaId = 11,
+                            NivelId = 33,
+                            TecnologiaId = 30
+                        },
+                        new
+                        {
+                            Id = 70,
+                            AreaId = 11,
+                            NivelId = 33,
+                            TecnologiaId = 26
+                        },
+                        new
+                        {
+                            Id = 71,
+                            AreaId = 11,
+                            NivelId = 34,
+                            TecnologiaId = 42
+                        },
+                        new
+                        {
+                            Id = 72,
+                            AreaId = 11,
+                            NivelId = 35,
+                            TecnologiaId = 43
+                        },
+                        new
+                        {
+                            Id = 73,
+                            AreaId = 11,
+                            NivelId = 35,
+                            TecnologiaId = 44
+                        });
+                });
+
             modelBuilder.Entity("DevPath.Api.Models.Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -859,6 +1401,33 @@ namespace DevPath.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Area");
+                });
+
+            modelBuilder.Entity("DevPath.Api.Models.TecnologiaArea", b =>
+                {
+                    b.HasOne("DevPath.Api.Models.Area", "Area")
+                        .WithMany()
+                        .HasForeignKey("AreaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DevPath.Api.Models.NivelArea", "Nivel")
+                        .WithMany()
+                        .HasForeignKey("NivelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DevPath.Api.Models.Tecnologia", "Tecnologia")
+                        .WithMany()
+                        .HasForeignKey("TecnologiaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Area");
+
+                    b.Navigation("Nivel");
+
+                    b.Navigation("Tecnologia");
                 });
 #pragma warning restore 612, 618
         }
