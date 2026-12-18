@@ -3,6 +3,9 @@ using System.Text.Json;
 using DevPath.Api.Data;
 using DevPath.Api.DTOs;
 using DevPath.Api.Middleware;
+using DevPath.Api.Repositories;
+using DevPath.Api.Security;
+using DevPath.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +24,17 @@ var serverVersion = new MySqlServerVersion(new Version(8, 0, 46));
 
 builder.Services.AddDbContext<DevPathDbContext>(options =>
     options.UseMySql(connectionString, serverVersion));
+
+// ---------------------------------------------------------------------------
+// Repositórios, serviços e segurança
+// ---------------------------------------------------------------------------
+builder.Services.AddScoped<ISuporteRepository, SuporteRepository>();
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ISuporteService, SuporteService>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddSingleton<IPasswordHasherService, PasswordHasherService>();
+builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 
 // ---------------------------------------------------------------------------
 // Controllers + validação padronizada
