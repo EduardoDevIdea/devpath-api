@@ -22,6 +22,100 @@ namespace DevPath.Api.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("DevPath.Api.Models.Area", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nome")
+                        .IsUnique();
+
+                    b.ToTable("areas", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Descricao = "Desenvolvimento da interface visual, experiência do usuário e integração com APIs no navegador.",
+                            Nome = "Front-end"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Descricao = "Regras de negócio, APIs REST, autenticação, segurança e persistência em bancos de dados.",
+                            Nome = "Back-end"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Descricao = "Atuação completa, conectando interface, API e banco de dados de ponta a ponta.",
+                            Nome = "Full Stack"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Descricao = "Criação de aplicativos para Android e iOS, com foco em usabilidade, sensores e publicação nas lojas.",
+                            Nome = "Mobile"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Descricao = "Desenvolvimento de aplicações instaláveis para computadores, com interfaces nativas ou multiplataforma.",
+                            Nome = "Desktop"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Descricao = "Análise e engenharia de dados, estatística e treinamento de modelos de Machine Learning e IA.",
+                            Nome = "Dados IA e Machine Learning"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Descricao = "Automação de builds, testes, deploys, containers, infraestrutura como código e monitoramento.",
+                            Nome = "DevOps"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Descricao = "Garantia de qualidade por meio de testes manuais, automatizados, de API, performance e carga.",
+                            Nome = "QA e Testes"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Descricao = "Programação de microcontroladores, sensores e dispositivos conectados com foco em hardware.",
+                            Nome = "Sistemas Embarcados e IoT"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Descricao = "Desenvolvimento de jogos, motores gráficos, física, narrativa interativa e publicação.",
+                            Nome = "Jogos Digitais"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Descricao = "Proteção de sistemas, aplicações, redes e dados contra ataques, com análise de vulnerabilidades e defesa cibernética.",
+                            Nome = "Segurança da Informação (AppSec / Cibersegurança)"
+                        });
+                });
+
             modelBuilder.Entity("DevPath.Api.Models.Suporte", b =>
                 {
                     b.Property<int>("Id")
