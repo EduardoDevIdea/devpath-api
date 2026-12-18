@@ -489,6 +489,310 @@ namespace DevPath.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DevPath.Api.Models.Tecnologia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nome")
+                        .IsUnique();
+
+                    b.ToTable("tecnologias", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Descricao = "Variáveis, condicionais, laços de repetição e pensamento computacional.",
+                            Nome = "Lógica de Programação"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Descricao = "Controle de versão distribuído, branches, commits e pull requests.",
+                            Nome = "Git e GitHub"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Descricao = "Linguagem de marcação semântica para estruturar páginas web e acessibilidade.",
+                            Nome = "HTML5"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Descricao = "Estilização moderna com Flexbox, Grid, responsividade e animações.",
+                            Nome = "CSS3"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Descricao = "Linguagem de programação da web para interatividade, DOM e requisições assíncronas.",
+                            Nome = "JavaScript (ES6+)"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Descricao = "Superset tipado do JavaScript que traz segurança estática e escalabilidade.",
+                            Nome = "TypeScript"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Descricao = "Biblioteca baseada em componentes com ecossistema amplo para interfaces web.",
+                            Nome = "React"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Descricao = "Framework completo e opinativo com TypeScript nativo mantido pelo Google.",
+                            Nome = "Angular"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Descricao = "Framework progressivo, intuitivo e reativo para construção de UIs.",
+                            Nome = "Vue.js"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Descricao = "Linguagem fortemente tipada com alto desempenho para APIs e sistemas corporativos.",
+                            Nome = "C# (.NET)"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Descricao = "Linguagem robusta, orientada a objetos e amplamente usada em grandes empresas.",
+                            Nome = "Java"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Descricao = "Ambiente de execução JavaScript/TypeScript no servidor com I/O assíncrono.",
+                            Nome = "Node.js"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Descricao = "Linguagem de sintaxe limpa, produtiva para back-end, automação e dados.",
+                            Nome = "Python"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Descricao = "Banco de dados relacional popular, leve e amplamente usado na web.",
+                            Nome = "MySQL"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Descricao = "Banco de dados relacional avançado, robusto e rico em recursos SQL.",
+                            Nome = "PostgreSQL"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Descricao = "SGBD relacional da Microsoft com integração nativa ao ecossistema .NET.",
+                            Nome = "SQL Server"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Descricao = "Framework moderno e veloz para construção de APIs REST em C#.",
+                            Nome = "ASP.NET Core"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Descricao = "Padrão de mercado para criação de APIs RESTful em Java.",
+                            Nome = "Spring Boot"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Descricao = "Frameworks para criação de APIs REST escaláveis em Node.js.",
+                            Nome = "Express / NestJS"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Descricao = "Plataforma de containers para empacotar aplicações e bancos de forma portátil.",
+                            Nome = "Docker"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Descricao = "Orquestração de containers, escalabilidade automática e alta disponibilidade.",
+                            Nome = "Kubernetes"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Descricao = "Framework multiplataforma para apps Android e iOS usando React.",
+                            Nome = "React Native"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Descricao = "Kit de desenvolvimento multiplataforma da Google com linguagem Dart.",
+                            Nome = "Flutter"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Descricao = "Linguagem oficial moderna para desenvolvimento nativo Android.",
+                            Nome = "Kotlin"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Descricao = "Linguagem oficial da Apple para desenvolvimento nativo iOS.",
+                            Nome = "Swift"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Descricao = "Joins complexos, window functions, CTEs e otimização de consultas.",
+                            Nome = "SQL Avançado"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Descricao = "Bibliotecas Python essenciais para análise, limpeza e cálculo vetorial de dados.",
+                            Nome = "Pandas e NumPy"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Descricao = "Biblioteca Python para algoritmos clássicos de Machine Learning.",
+                            Nome = "Scikit-learn"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Descricao = "Frameworks líderes para Deep Learning e redes neurais.",
+                            Nome = "PyTorch / TensorFlow"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Descricao = "Administração de servidores, linha de comando, permissões e processos.",
+                            Nome = "Linux"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Descricao = "Automação de testes, builds e deploys contínuos.",
+                            Nome = "CI/CD (GitHub Actions)"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Descricao = "Infraestrutura como Código (IaC) para provisionamento em nuvem.",
+                            Nome = "Terraform"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Descricao = "Ferramentas para testar e validar endpoints REST e contratos JSON.",
+                            Nome = "Postman / Insomnia"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Descricao = "Framework moderno para automação de testes end-to-end (E2E) na web.",
+                            Nome = "Cypress"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Descricao = "Automação rápida multi-navegador com suporte a várias linguagens.",
+                            Nome = "Playwright"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Descricao = "Linguagens de baixo nível com controle direto de memória e alta performance.",
+                            Nome = "C / C++"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Descricao = "Microcontroladores para prototipagem eletrônica e projetos de IoT.",
+                            Nome = "Arduino / ESP32"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Descricao = "Protocolo leve de mensageria ideal para dispositivos conectados e IoT.",
+                            Nome = "MQTT"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Descricao = "Motor de jogo versátil em C# para desenvolvimento 2D, 3D e mobile.",
+                            Nome = "Unity"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Descricao = "Engine com alta fidelidade gráfica baseada em C++ e Blueprints.",
+                            Nome = "Unreal Engine"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Descricao = "Engine leve e open-source com suporte a GDScript e C#.",
+                            Nome = "Godot"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Descricao = "Guia das principais vulnerabilidades web como SQL Injection, XSS e CSRF.",
+                            Nome = "OWASP Top 10"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Descricao = "Testes de intrusão controlados para identificar falhas de segurança.",
+                            Nome = "Pentest Ético"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Descricao = "Monitoramento, análise de logs e resposta a incidentes defensivos.",
+                            Nome = "SIEM / Blue Team"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Descricao = "Frameworks da Microsoft para criar aplicações desktop nativas em C# no Windows.",
+                            Nome = "WPF / WinUI"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Descricao = "Frameworks para construir aplicações desktop multiplataforma com tecnologias web.",
+                            Nome = "Electron / Tauri"
+                        });
+                });
+
             modelBuilder.Entity("DevPath.Api.Models.Usuario", b =>
                 {
                     b.Property<int>("Id")

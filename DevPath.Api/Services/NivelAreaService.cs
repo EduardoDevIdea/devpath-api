@@ -87,6 +87,9 @@ public class NivelAreaService : INivelAreaService
         if (nivel is null || nivel.AreaId != areaId)
             throw new KeyNotFoundException("Nível não encontrado nesta área.");
 
+        if (await _nivelRepository.HasTecnologiaAreaAsync(id))
+            throw new InvalidOperationException("Não é possível remover o nível porque existem tecnologias vinculadas.");
+
         _nivelRepository.Remove(nivel);
         await _nivelRepository.SaveChangesAsync();
     }

@@ -76,6 +76,8 @@ public class AreaService : IAreaService
 
         if (await _repository.HasNiveisAsync(id))
             throw new InvalidOperationException("Não é possível excluir a área porque existem níveis cadastrados.");
+        if (await _repository.HasTecnologiaAreaAsync(id))
+            throw new InvalidOperationException("Não é possível excluir a área porque existem tecnologias vinculadas.");
 
         _repository.Remove(area);
         await _repository.SaveChangesAsync();

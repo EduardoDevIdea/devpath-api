@@ -10,6 +10,7 @@ public interface IAreaRepository
     Task<Area?> GetByIdAsync(int id);
     Task<bool> ExistsAsync(int id);
     Task<bool> HasNiveisAsync(int areaId);
+    Task<bool> HasTecnologiaAreaAsync(int areaId);
     Task<bool> NameExistsAsync(string nome, int? ignoreId = null);
     Task AddAsync(Area area);
     void Update(Area area);
@@ -37,6 +38,9 @@ public class AreaRepository : IAreaRepository
 
     public Task<bool> HasNiveisAsync(int areaId)
         => _db.NiveisArea.AnyAsync(n => n.AreaId == areaId);
+
+    public Task<bool> HasTecnologiaAreaAsync(int areaId)
+        => _db.TecnologiaArea.AnyAsync(ta => ta.AreaId == areaId);
 
     public Task<bool> NameExistsAsync(string nome, int? ignoreId = null)
         => _db.Areas.AnyAsync(a => a.Nome.ToLower() == nome.ToLower()

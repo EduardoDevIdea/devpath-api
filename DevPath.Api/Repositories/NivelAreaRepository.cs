@@ -7,7 +7,9 @@ namespace DevPath.Api.Repositories;
 public interface INivelAreaRepository
 {
     Task<List<NivelArea>> GetByAreaAsync(int areaId);
+    Task<List<NivelArea>> GetAllOrderedAsync();
     Task<NivelArea?> GetByIdAsync(int id);
+    Task<bool> HasTecnologiaAreaAsync(int nivelId);
     Task<bool> NameExistsAsync(int areaId, string nome, int? ignoreId = null);
     Task<bool> NumeroExistsAsync(int areaId, int numero, int? ignoreId = null);
     Task AddAsync(NivelArea nivel);
@@ -31,8 +33,17 @@ public class NivelAreaRepository : INivelAreaRepository
             .OrderBy(n => n.Numero)
             .ToListAsync();
 
+    public Task<List<NivelArea>> GetAllOrderedAsync()
+        => _db.NiveisArea.AsNoTracking()
+            .OrderBy(n => n.AreaId)
+            .ThenBy(n => n.Numero)
+            .ToListAsync();
+
     public Task<NivelArea?> GetByIdAsync(int id)
         => _db.NiveisArea.FirstOrDefaultAsync(n => n.Id == id);
+
+    public Task<bool> HasTecnologiaAreaAsync(int nivelId)
+        => _db.TecnologiaArea.AnyAsync(ta => ta.NivelId == nivelId);
 
     public Task<bool> NameExistsAsync(int areaId, string nome, int? ignoreId = null)
         => _db.NiveisArea.AnyAsync(n => n.AreaId == areaId

@@ -15,6 +15,7 @@ public class DevPathDbContext : DbContext
     public DbSet<Area> Areas => Set<Area>();
     public DbSet<NivelArea> NiveisArea => Set<NivelArea>();
     public DbSet<Tecnologia> Tecnologias => Set<Tecnologia>();
+    public DbSet<TecnologiaArea> TecnologiaArea => Set<TecnologiaArea>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -210,6 +211,113 @@ public class DevPathDbContext : DbContext
                 new Tecnologia { Id = 44, Nome = "SIEM / Blue Team", Descricao = "Monitoramento, análise de logs e resposta a incidentes defensivos." },
                 new Tecnologia { Id = 45, Nome = "WPF / WinUI", Descricao = "Frameworks da Microsoft para criar aplicações desktop nativas em C# no Windows." },
                 new Tecnologia { Id = 46, Nome = "Electron / Tauri", Descricao = "Frameworks para construir aplicações desktop multiplataforma com tecnologias web." }
+            );
+        });
+
+        modelBuilder.Entity<TecnologiaArea>(entity =>
+        {
+            entity.ToTable("tecnologia_area");
+            entity.HasKey(e => e.Id);
+            entity.HasOne(e => e.Tecnologia)
+                .WithMany()
+                .HasForeignKey(e => e.TecnologiaId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(e => e.Area)
+                .WithMany()
+                .HasForeignKey(e => e.AreaId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(e => e.Nivel)
+                .WithMany()
+                .HasForeignKey(e => e.NivelId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasIndex(e => new { e.AreaId, e.TecnologiaId }).IsUnique();
+            entity.HasIndex(e => e.NivelId);
+
+            entity.HasData(
+                // Front-end (AreaId 1)
+                new TecnologiaArea { Id = 1, AreaId = 1, TecnologiaId = 1, NivelId = 1 },
+                new TecnologiaArea { Id = 2, AreaId = 1, TecnologiaId = 2, NivelId = 1 },
+                new TecnologiaArea { Id = 3, AreaId = 1, TecnologiaId = 3, NivelId = 2 },
+                new TecnologiaArea { Id = 4, AreaId = 1, TecnologiaId = 4, NivelId = 2 },
+                new TecnologiaArea { Id = 5, AreaId = 1, TecnologiaId = 5, NivelId = 3 },
+                new TecnologiaArea { Id = 6, AreaId = 1, TecnologiaId = 6, NivelId = 3 },
+                new TecnologiaArea { Id = 7, AreaId = 1, TecnologiaId = 7, NivelId = 4 },
+                new TecnologiaArea { Id = 8, AreaId = 1, TecnologiaId = 8, NivelId = 4 },
+                new TecnologiaArea { Id = 9, AreaId = 1, TecnologiaId = 9, NivelId = 4 },
+                // Back-end (AreaId 2)
+                new TecnologiaArea { Id = 10, AreaId = 2, TecnologiaId = 10, NivelId = 5 },
+                new TecnologiaArea { Id = 11, AreaId = 2, TecnologiaId = 11, NivelId = 5 },
+                new TecnologiaArea { Id = 12, AreaId = 2, TecnologiaId = 12, NivelId = 5 },
+                new TecnologiaArea { Id = 13, AreaId = 2, TecnologiaId = 13, NivelId = 5 },
+                new TecnologiaArea { Id = 14, AreaId = 2, TecnologiaId = 14, NivelId = 6 },
+                new TecnologiaArea { Id = 15, AreaId = 2, TecnologiaId = 15, NivelId = 6 },
+                new TecnologiaArea { Id = 16, AreaId = 2, TecnologiaId = 16, NivelId = 6 },
+                new TecnologiaArea { Id = 17, AreaId = 2, TecnologiaId = 17, NivelId = 7 },
+                new TecnologiaArea { Id = 18, AreaId = 2, TecnologiaId = 18, NivelId = 7 },
+                new TecnologiaArea { Id = 19, AreaId = 2, TecnologiaId = 19, NivelId = 7 },
+                new TecnologiaArea { Id = 20, AreaId = 2, TecnologiaId = 20, NivelId = 8 },
+                // Full Stack (AreaId 3)
+                new TecnologiaArea { Id = 21, AreaId = 3, TecnologiaId = 3, NivelId = 9 },
+                new TecnologiaArea { Id = 22, AreaId = 3, TecnologiaId = 4, NivelId = 9 },
+                new TecnologiaArea { Id = 23, AreaId = 3, TecnologiaId = 5, NivelId = 9 },
+                new TecnologiaArea { Id = 24, AreaId = 3, TecnologiaId = 6, NivelId = 9 },
+                new TecnologiaArea { Id = 25, AreaId = 3, TecnologiaId = 10, NivelId = 10 },
+                new TecnologiaArea { Id = 26, AreaId = 3, TecnologiaId = 12, NivelId = 10 },
+                new TecnologiaArea { Id = 27, AreaId = 3, TecnologiaId = 14, NivelId = 10 },
+                new TecnologiaArea { Id = 28, AreaId = 3, TecnologiaId = 7, NivelId = 11 },
+                new TecnologiaArea { Id = 29, AreaId = 3, TecnologiaId = 20, NivelId = 11 },
+                // Mobile (AreaId 4)
+                new TecnologiaArea { Id = 30, AreaId = 4, TecnologiaId = 1, NivelId = 12 },
+                new TecnologiaArea { Id = 31, AreaId = 4, TecnologiaId = 2, NivelId = 12 },
+                new TecnologiaArea { Id = 32, AreaId = 4, TecnologiaId = 22, NivelId = 13 },
+                new TecnologiaArea { Id = 33, AreaId = 4, TecnologiaId = 23, NivelId = 13 },
+                new TecnologiaArea { Id = 34, AreaId = 4, TecnologiaId = 24, NivelId = 13 },
+                new TecnologiaArea { Id = 35, AreaId = 4, TecnologiaId = 25, NivelId = 13 },
+                new TecnologiaArea { Id = 36, AreaId = 4, TecnologiaId = 14, NivelId = 14 },
+                // Desktop (AreaId 5)
+                new TecnologiaArea { Id = 37, AreaId = 5, TecnologiaId = 1, NivelId = 15 },
+                new TecnologiaArea { Id = 38, AreaId = 5, TecnologiaId = 10, NivelId = 15 },
+                new TecnologiaArea { Id = 39, AreaId = 5, TecnologiaId = 11, NivelId = 15 },
+                new TecnologiaArea { Id = 40, AreaId = 5, TecnologiaId = 13, NivelId = 15 },
+                new TecnologiaArea { Id = 41, AreaId = 5, TecnologiaId = 45, NivelId = 16 },
+                new TecnologiaArea { Id = 42, AreaId = 5, TecnologiaId = 46, NivelId = 16 },
+                new TecnologiaArea { Id = 43, AreaId = 5, TecnologiaId = 2, NivelId = 17 },
+                new TecnologiaArea { Id = 44, AreaId = 5, TecnologiaId = 20, NivelId = 17 },
+                // Dados IA e Machine Learning (AreaId 6)
+                new TecnologiaArea { Id = 45, AreaId = 6, TecnologiaId = 13, NivelId = 18 },
+                new TecnologiaArea { Id = 46, AreaId = 6, TecnologiaId = 26, NivelId = 18 },
+                new TecnologiaArea { Id = 47, AreaId = 6, TecnologiaId = 27, NivelId = 19 },
+                new TecnologiaArea { Id = 48, AreaId = 6, TecnologiaId = 28, NivelId = 20 },
+                new TecnologiaArea { Id = 49, AreaId = 6, TecnologiaId = 29, NivelId = 20 },
+                // DevOps (AreaId 7)
+                new TecnologiaArea { Id = 50, AreaId = 7, TecnologiaId = 30, NivelId = 21 },
+                new TecnologiaArea { Id = 51, AreaId = 7, TecnologiaId = 20, NivelId = 22 },
+                new TecnologiaArea { Id = 52, AreaId = 7, TecnologiaId = 21, NivelId = 22 },
+                new TecnologiaArea { Id = 53, AreaId = 7, TecnologiaId = 31, NivelId = 23 },
+                new TecnologiaArea { Id = 54, AreaId = 7, TecnologiaId = 32, NivelId = 23 },
+                // QA e Testes (AreaId 8)
+                new TecnologiaArea { Id = 55, AreaId = 8, TecnologiaId = 33, NivelId = 24 },
+                new TecnologiaArea { Id = 56, AreaId = 8, TecnologiaId = 14, NivelId = 24 },
+                new TecnologiaArea { Id = 57, AreaId = 8, TecnologiaId = 34, NivelId = 25 },
+                new TecnologiaArea { Id = 58, AreaId = 8, TecnologiaId = 35, NivelId = 25 },
+                new TecnologiaArea { Id = 59, AreaId = 8, TecnologiaId = 31, NivelId = 26 },
+                // Sistemas Embarcados e IoT (AreaId 9)
+                new TecnologiaArea { Id = 60, AreaId = 9, TecnologiaId = 36, NivelId = 27 },
+                new TecnologiaArea { Id = 61, AreaId = 9, TecnologiaId = 37, NivelId = 28 },
+                new TecnologiaArea { Id = 62, AreaId = 9, TecnologiaId = 38, NivelId = 29 },
+                // Jogos Digitais (AreaId 10)
+                new TecnologiaArea { Id = 63, AreaId = 10, TecnologiaId = 10, NivelId = 30 },
+                new TecnologiaArea { Id = 64, AreaId = 10, TecnologiaId = 36, NivelId = 30 },
+                new TecnologiaArea { Id = 65, AreaId = 10, TecnologiaId = 39, NivelId = 31 },
+                new TecnologiaArea { Id = 66, AreaId = 10, TecnologiaId = 40, NivelId = 31 },
+                new TecnologiaArea { Id = 67, AreaId = 10, TecnologiaId = 41, NivelId = 31 },
+                new TecnologiaArea { Id = 68, AreaId = 10, TecnologiaId = 2, NivelId = 32 },
+                // Segurança da Informação (AreaId 11)
+                new TecnologiaArea { Id = 69, AreaId = 11, TecnologiaId = 30, NivelId = 33 },
+                new TecnologiaArea { Id = 70, AreaId = 11, TecnologiaId = 26, NivelId = 33 },
+                new TecnologiaArea { Id = 71, AreaId = 11, TecnologiaId = 42, NivelId = 34 },
+                new TecnologiaArea { Id = 72, AreaId = 11, TecnologiaId = 43, NivelId = 35 },
+                new TecnologiaArea { Id = 73, AreaId = 11, TecnologiaId = 44, NivelId = 35 }
             );
         });
     }

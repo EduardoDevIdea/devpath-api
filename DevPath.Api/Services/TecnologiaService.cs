@@ -74,6 +74,9 @@ public class TecnologiaService : ITecnologiaService
         var tecnologia = await _repository.GetByIdAsync(id)
             ?? throw new KeyNotFoundException("Tecnologia não encontrada.");
 
+        if (await _repository.HasVinculosAsync(id))
+            throw new InvalidOperationException("Não é possível excluir a tecnologia porque existem vínculos com áreas ou usuários.");
+
         _repository.Remove(tecnologia);
         await _repository.SaveChangesAsync();
     }

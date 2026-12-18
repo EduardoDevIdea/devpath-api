@@ -9,6 +9,7 @@ public interface ITecnologiaRepository
     Task<List<Tecnologia>> GetAllAsync();
     Task<Tecnologia?> GetByIdAsync(int id);
     Task<bool> ExistsAsync(int id);
+    Task<bool> HasVinculosAsync(int tecnologiaId);
     Task<bool> NameExistsAsync(string nome, int? ignoreId = null);
     Task AddAsync(Tecnologia tecnologia);
     void Update(Tecnologia tecnologia);
@@ -33,6 +34,9 @@ public class TecnologiaRepository : ITecnologiaRepository
 
     public Task<bool> ExistsAsync(int id)
         => _db.Tecnologias.AnyAsync(t => t.Id == id);
+
+    public Task<bool> HasVinculosAsync(int tecnologiaId)
+        => _db.TecnologiaArea.AnyAsync(ta => ta.TecnologiaId == tecnologiaId);
 
     public Task<bool> NameExistsAsync(string nome, int? ignoreId = null)
         => _db.Tecnologias.AnyAsync(t => t.Nome.ToLower() == nome.ToLower()
