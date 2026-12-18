@@ -74,6 +74,9 @@ public class AreaService : IAreaService
         var area = await _repository.GetByIdAsync(id)
             ?? throw new KeyNotFoundException("Área não encontrada.");
 
+        if (await _repository.HasNiveisAsync(id))
+            throw new InvalidOperationException("Não é possível excluir a área porque existem níveis cadastrados.");
+
         _repository.Remove(area);
         await _repository.SaveChangesAsync();
     }

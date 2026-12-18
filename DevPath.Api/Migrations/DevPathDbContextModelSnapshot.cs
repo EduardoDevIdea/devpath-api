@@ -116,6 +116,322 @@ namespace DevPath.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DevPath.Api.Models.NivelArea", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AreaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Dica")
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AreaId", "Nome")
+                        .IsUnique();
+
+                    b.HasIndex("AreaId", "Numero")
+                        .IsUnique();
+
+                    b.ToTable("niveis_area", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AreaId = 1,
+                            Dica = "(base recomendada para todos os caminhos)",
+                            Nome = "Fundamentos e Versionamento",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AreaId = 1,
+                            Dica = "(essencial antes de avançar para JavaScript)",
+                            Nome = "Estrutura e Estilo Web",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AreaId = 1,
+                            Dica = "(aprenda JavaScript antes de evoluir para TypeScript)",
+                            Nome = "Linguagens da Web",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AreaId = 1,
+                            Dica = "(escolha um framework/biblioteca principal)",
+                            Nome = "Frameworks e Bibliotecas",
+                            Numero = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AreaId = 2,
+                            Dica = "(escolha uma das linguagens)",
+                            Nome = "Linguagem e POO",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AreaId = 2,
+                            Dica = "(escolha um banco relacional)",
+                            Nome = "Bancos de Dados Relacionais",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AreaId = 2,
+                            Dica = "(escolha de acordo com a linguagem e POO)",
+                            Nome = "Criação de APIs REST",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AreaId = 2,
+                            Dica = "(recomendado após dominar APIs REST)",
+                            Nome = "Arquitetura e Containers",
+                            Numero = 4
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AreaId = 3,
+                            Dica = "(base recomendada para a interface web)",
+                            Nome = "Base Front-end",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AreaId = 3,
+                            Dica = "(escolha uma linguagem back-end e um banco relacional)",
+                            Nome = "Base Back-end e Banco",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AreaId = 3,
+                            Dica = "(conecte o front-end à API e empacote com Docker)",
+                            Nome = "Integração e Infraestrutura",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AreaId = 4,
+                            Dica = "(essencial antes de escolher a plataforma)",
+                            Nome = "Fundamentos de Programação",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AreaId = 4,
+                            Dica = "(escolha uma abordagem: multiplataforma ou nativo)",
+                            Nome = "Multiplataforma ou Nativo",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AreaId = 4,
+                            Dica = "(recomendado para persistência local no app)",
+                            Nome = "Armazenamento e Recursos",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 15,
+                            AreaId = 5,
+                            Dica = "(escolha uma linguagem e domine lógica e POO)",
+                            Nome = "Linguagem e Base Desktop",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 16,
+                            AreaId = 5,
+                            Dica = "(escolha entre interface nativa ou framework multiplataforma)",
+                            Nome = "Interfaces Nativas ou Multiplataforma",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 17,
+                            AreaId = 5,
+                            Dica = "(prepare o build para instalar em Windows, macOS ou Linux)",
+                            Nome = "Empacotamento e Distribuição",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 18,
+                            AreaId = 6,
+                            Dica = "(base recomendada para todos os caminhos em dados)",
+                            Nome = "Base Matemática e Programação",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 19,
+                            AreaId = 6,
+                            Dica = "(essencial para limpar e explorar dados)",
+                            Nome = "Manipulação e Análise",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 20,
+                            AreaId = 6,
+                            Dica = "(escolha conforme o foco em modelos clássicos ou redes neurais)",
+                            Nome = "Machine Learning e IA",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 21,
+                            AreaId = 7,
+                            Dica = "(essencial antes de automatizar entregas)",
+                            Nome = "Sistemas Operacionais e Redes",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 22,
+                            AreaId = 7,
+                            Dica = "(comece por Docker antes de avançar para Kubernetes)",
+                            Nome = "Containers e Orquestração",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 23,
+                            AreaId = 7,
+                            Dica = "(automatize pipelines e infraestrutura na nuvem)",
+                            Nome = "CI/CD e IaC",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 24,
+                            AreaId = 8,
+                            Dica = "(base recomendada para validar contratos e dados)",
+                            Nome = "Testes de API e Banco",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 25,
+                            AreaId = 8,
+                            Dica = "(escolha uma ferramenta de automação E2E)",
+                            Nome = "Frameworks de Automação",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 26,
+                            AreaId = 8,
+                            Dica = "(integre os testes ao pipeline de entrega)",
+                            Nome = "Performance e CI/CD",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 27,
+                            AreaId = 9,
+                            Dica = "(essencial para controlar hardware e memória)",
+                            Nome = "Linguagens de Baixo Nível",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 28,
+                            AreaId = 9,
+                            Dica = "(escolha uma placa para iniciar seus projetos)",
+                            Nome = "Microcontroladores",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 29,
+                            AreaId = 9,
+                            Dica = "(recomendado para comunicação entre dispositivos)",
+                            Nome = "Protocolos de IoT",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 30,
+                            AreaId = 10,
+                            Dica = "(escolha uma linguagem compatível com a engine desejada)",
+                            Nome = "Lógica e POO",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 31,
+                            AreaId = 10,
+                            Dica = "(escolha uma engine principal para começar)",
+                            Nome = "Motores de Jogo (Engines)",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 32,
+                            AreaId = 10,
+                            Dica = "(base recomendada para gerenciar projetos e builds)",
+                            Nome = "Versionamento e Publicação",
+                            Numero = 3
+                        },
+                        new
+                        {
+                            Id = 33,
+                            AreaId = 11,
+                            Dica = "(essencial antes de estudar ataques e defesas)",
+                            Nome = "Base de TI e Banco de Dados",
+                            Numero = 1
+                        },
+                        new
+                        {
+                            Id = 34,
+                            AreaId = 11,
+                            Dica = "(base recomendada para entender riscos em aplicações)",
+                            Nome = "Vulnerabilidades Web",
+                            Numero = 2
+                        },
+                        new
+                        {
+                            Id = 35,
+                            AreaId = 11,
+                            Dica = "(escolha conforme o foco em Red Team ou Blue Team)",
+                            Nome = "Defesa e Análise",
+                            Numero = 3
+                        });
+                });
+
             modelBuilder.Entity("DevPath.Api.Models.Suporte", b =>
                 {
                     b.Property<int>("Id")
@@ -228,6 +544,17 @@ namespace DevPath.Api.Migrations
                             Sobrenome = "Almeida",
                             Tipo = "usuario"
                         });
+                });
+
+            modelBuilder.Entity("DevPath.Api.Models.NivelArea", b =>
+                {
+                    b.HasOne("DevPath.Api.Models.Area", "Area")
+                        .WithMany()
+                        .HasForeignKey("AreaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Area");
                 });
 #pragma warning restore 612, 618
         }
