@@ -13,5 +13,8 @@ public static class SeedPasswordHashes
         "AQAAAAIAAYagAAAAENZ0qKOI4sw1spIBBVk6qT2v51Ni74QdqzzC38t8uN8TeLcOfXFfuSwahk7KH4lUsQ==";
 
     public const string UsuarioX123 =
-        "AQAAAAIAAYagAAAAEKsiZDum6PB456lPNMUAAevU6mNHQz2N07oE4mTGeVKt68g0AYTg1Hdfqcl/dnv1Eg==";
+        "AQAAAAIAAYagAAAAENGYptY6aAxzpnUons6PZcLnDA8Chpf7rT249fYxC9mpls032mTSxE9g9JME433kbw==";
+
+    public const string UsuarioY123 =
+        "AQAAAAIAAYagAAAAEDJMjNxVvn+KK8FiWEoljITGXhdxPRlQDN7TAoUEKvOmEexFxgmx3Oy5O76noEsayg==";
 }

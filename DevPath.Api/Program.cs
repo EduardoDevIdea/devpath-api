@@ -34,6 +34,7 @@ builder.Services.AddScoped<IAreaRepository, AreaRepository>();
 builder.Services.AddScoped<INivelAreaRepository, NivelAreaRepository>();
 builder.Services.AddScoped<ITecnologiaRepository, TecnologiaRepository>();
 builder.Services.AddScoped<ITecnologiaAreaRepository, TecnologiaAreaRepository>();
+builder.Services.AddScoped<IUsuarioTecnologiaRepository, UsuarioTecnologiaRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ISuporteService, SuporteService>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
@@ -41,6 +42,7 @@ builder.Services.AddScoped<IAreaService, AreaService>();
 builder.Services.AddScoped<INivelAreaService, NivelAreaService>();
 builder.Services.AddScoped<ITecnologiaService, TecnologiaService>();
 builder.Services.AddScoped<ITecnologiaAreaService, TecnologiaAreaService>();
+builder.Services.AddScoped<IProgressoService, ProgressoService>();
 builder.Services.AddSingleton<IPasswordHasherService, PasswordHasherService>();
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 

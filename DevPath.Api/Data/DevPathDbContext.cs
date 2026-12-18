@@ -16,6 +16,7 @@ public class DevPathDbContext : DbContext
     public DbSet<NivelArea> NiveisArea => Set<NivelArea>();
     public DbSet<Tecnologia> Tecnologias => Set<Tecnologia>();
     public DbSet<TecnologiaArea> TecnologiaArea => Set<TecnologiaArea>();
+    public DbSet<UsuarioTecnologia> UsuarioTecnologia => Set<UsuarioTecnologia>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -57,16 +58,38 @@ public class DevPathDbContext : DbContext
             entity.Property(e => e.DataCriacao).IsRequired();
             entity.HasIndex(e => e.Email).IsUnique();
 
-            entity.HasData(new Usuario
-            {
-                Id = 1,
-                Nome = "Lucas",
-                Sobrenome = "Almeida",
-                Email = "usuario@email.com",
-                SenhaHash = SeedPasswordHashes.Usuario123,
-                Tipo = "usuario",
-                DataCriacao = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)
-            });
+            entity.HasData(
+                new Usuario
+                {
+                    Id = 1,
+                    Nome = "Lucas",
+                    Sobrenome = "Almeida",
+                    Email = "usuario@email.com",
+                    SenhaHash = SeedPasswordHashes.Usuario123,
+                    Tipo = "usuario",
+                    DataCriacao = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+                },
+                new Usuario
+                {
+                    Id = 2,
+                    Nome = "Usuario",
+                    Sobrenome = "X",
+                    Email = "usuariox@email.com",
+                    SenhaHash = SeedPasswordHashes.UsuarioX123,
+                    Tipo = "usuario",
+                    DataCriacao = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+                },
+                new Usuario
+                {
+                    Id = 3,
+                    Nome = "Usuario",
+                    Sobrenome = "Y",
+                    Email = "usuarioY@email.com",
+                    SenhaHash = SeedPasswordHashes.UsuarioY123,
+                    Tipo = "usuario",
+                    DataCriacao = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+                }
+            );
         });
 
         modelBuilder.Entity<Area>(entity =>
@@ -318,6 +341,37 @@ public class DevPathDbContext : DbContext
                 new TecnologiaArea { Id = 71, AreaId = 11, TecnologiaId = 42, NivelId = 34 },
                 new TecnologiaArea { Id = 72, AreaId = 11, TecnologiaId = 43, NivelId = 35 },
                 new TecnologiaArea { Id = 73, AreaId = 11, TecnologiaId = 44, NivelId = 35 }
+            );
+        });
+
+        modelBuilder.Entity<UsuarioTecnologia>(entity =>
+        {
+            entity.ToTable("usuario_tecnologia");
+            entity.HasKey(e => e.Id);
+            entity.HasOne(e => e.Usuario)
+                .WithMany()
+                .HasForeignKey(e => e.UsuarioId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(e => e.Tecnologia)
+                .WithMany()
+                .HasForeignKey(e => e.TecnologiaId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasIndex(e => new { e.UsuarioId, e.TecnologiaId }).IsUnique();
+
+            entity.HasData(
+                // usuario@email.com
+                new UsuarioTecnologia { Id = 1, UsuarioId = 1, TecnologiaId = 1 },
+                new UsuarioTecnologia { Id = 2, UsuarioId = 1, TecnologiaId = 3 },
+                new UsuarioTecnologia { Id = 3, UsuarioId = 1, TecnologiaId = 4 },
+                // usuariox@email.com
+                new UsuarioTecnologia { Id = 4, UsuarioId = 2, TecnologiaId = 1 },
+                new UsuarioTecnologia { Id = 5, UsuarioId = 2, TecnologiaId = 3 },
+                new UsuarioTecnologia { Id = 6, UsuarioId = 2, TecnologiaId = 4 },
+                new UsuarioTecnologia { Id = 7, UsuarioId = 2, TecnologiaId = 5 },
+                // usuarioY@email.com
+                new UsuarioTecnologia { Id = 8, UsuarioId = 3, TecnologiaId = 1 },
+                new UsuarioTecnologia { Id = 9, UsuarioId = 3, TecnologiaId = 2 },
+                new UsuarioTecnologia { Id = 10, UsuarioId = 3, TecnologiaId = 7 }
             );
         });
     }

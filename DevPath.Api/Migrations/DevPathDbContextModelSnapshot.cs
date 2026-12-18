@@ -1389,6 +1389,112 @@ namespace DevPath.Api.Migrations
                             SenhaHash = "AQAAAAIAAYagAAAAENZ0qKOI4sw1spIBBVk6qT2v51Ni74QdqzzC38t8uN8TeLcOfXFfuSwahk7KH4lUsQ==",
                             Sobrenome = "Almeida",
                             Tipo = "usuario"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DataCriacao = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "usuariox@email.com",
+                            Nome = "Usuario",
+                            SenhaHash = "AQAAAAIAAYagAAAAENGYptY6aAxzpnUons6PZcLnDA8Chpf7rT249fYxC9mpls032mTSxE9g9JME433kbw==",
+                            Sobrenome = "X",
+                            Tipo = "usuario"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DataCriacao = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "usuarioY@email.com",
+                            Nome = "Usuario",
+                            SenhaHash = "AQAAAAIAAYagAAAAEDJMjNxVvn+KK8FiWEoljITGXhdxPRlQDN7TAoUEKvOmEexFxgmx3Oy5O76noEsayg==",
+                            Sobrenome = "Y",
+                            Tipo = "usuario"
+                        });
+                });
+
+            modelBuilder.Entity("DevPath.Api.Models.UsuarioTecnologia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("TecnologiaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TecnologiaId");
+
+                    b.HasIndex("UsuarioId", "TecnologiaId")
+                        .IsUnique();
+
+                    b.ToTable("usuario_tecnologia", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            TecnologiaId = 1,
+                            UsuarioId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            TecnologiaId = 3,
+                            UsuarioId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            TecnologiaId = 4,
+                            UsuarioId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            TecnologiaId = 1,
+                            UsuarioId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            TecnologiaId = 3,
+                            UsuarioId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            TecnologiaId = 4,
+                            UsuarioId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            TecnologiaId = 5,
+                            UsuarioId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            TecnologiaId = 1,
+                            UsuarioId = 3
+                        },
+                        new
+                        {
+                            Id = 9,
+                            TecnologiaId = 2,
+                            UsuarioId = 3
+                        },
+                        new
+                        {
+                            Id = 10,
+                            TecnologiaId = 7,
+                            UsuarioId = 3
                         });
                 });
 
@@ -1428,6 +1534,25 @@ namespace DevPath.Api.Migrations
                     b.Navigation("Nivel");
 
                     b.Navigation("Tecnologia");
+                });
+
+            modelBuilder.Entity("DevPath.Api.Models.UsuarioTecnologia", b =>
+                {
+                    b.HasOne("DevPath.Api.Models.Tecnologia", "Tecnologia")
+                        .WithMany()
+                        .HasForeignKey("TecnologiaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DevPath.Api.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Tecnologia");
+
+                    b.Navigation("Usuario");
                 });
 #pragma warning restore 612, 618
         }
